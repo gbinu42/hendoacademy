@@ -2,15 +2,21 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import {
   ArrowRight,
+  BadgeCheck,
   BookOpen,
+  Calendar,
+  Clock,
   ExternalLink,
   FileText,
   Keyboard,
+  Laptop,
   Smartphone,
+  Users,
 } from "lucide-react";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { SyriacText } from "@/components/syriac-text";
+import { SYRIAC_CLASS } from "@/lib/syriac-class";
 
 export const metadata: Metadata = {
   alternates: {
@@ -90,6 +96,79 @@ export default function HomePage() {
           </div>
         </div>
       </header>
+
+      <section id="syriac-class" className="py-16">
+        <div className="container-site grid items-center gap-10 md:grid-cols-[minmax(0,1fr)_300px] lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-12">
+          <div>
+            <h2 className="mb-4 text-3xl font-bold text-brand">
+              Syriac Grammar Class 2027
+            </h2>
+            <p className="mb-6 text-lg leading-relaxed">
+              Our Syriac classes are entering their seventh year. This year
+              Hendo Academy is conducting a free online Syriac grammar class,
+              using Wheeler M. Thackston&apos;s <em>Introduction to Syriac</em>.
+            </p>
+            <ul className="mb-8 list-none space-y-3 p-0">
+              <li className="flex items-start gap-3">
+                <Clock className="mt-0.5 size-5 shrink-0 text-brand" />
+                <span>
+                  Sundays, 3:00 to 4:00 p.m. IST, from January 10, 2027 (the
+                  Sunday after Denha)
+                </span>
+              </li>
+              <li className="flex items-start gap-3">
+                <Laptop className="mt-0.5 size-5 shrink-0 text-brand" />
+                <span>Online, taught in English</span>
+              </li>
+              <li className="flex items-start gap-3">
+                <BadgeCheck className="mt-0.5 size-5 shrink-0 text-brand" />
+                <span>Basic knowledge of Syriac required</span>
+              </li>
+              <li className="flex items-start gap-3">
+                <Users className="mt-0.5 size-5 shrink-0 text-brand" />
+                <span>
+                  Limited seats, with preference given to Hendo Academy students
+                </span>
+              </li>
+              <li className="flex items-start gap-3">
+                <Calendar className="mt-0.5 size-5 shrink-0 text-brand" />
+                <span>
+                  Last date to apply: January 6, 2027 (Feast of Denha)
+                </span>
+              </li>
+            </ul>
+            <div className="flex flex-wrap gap-4">
+              <a
+                href={SYRIAC_CLASS.applyUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded border border-transparent bg-brand px-5 py-3 font-semibold text-white no-underline transition hover:bg-brand-blue"
+              >
+                Apply now <ExternalLink className="size-4" />
+              </a>
+              <Link
+                href={SYRIAC_CLASS.path}
+                className="inline-flex items-center gap-2 rounded border border-brand px-5 py-3 font-semibold text-brand no-underline transition hover:bg-brand hover:text-white"
+              >
+                Class details <ArrowRight className="size-4" />
+              </Link>
+            </div>
+          </div>
+          <Link
+            href={SYRIAC_CLASS.path}
+            className="mx-auto block w-full max-w-[400px]"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={SYRIAC_CLASS.poster}
+              width={SYRIAC_CLASS.posterWidth}
+              height={SYRIAC_CLASS.posterHeight}
+              alt="Poster of the Hendo Academy Syriac Grammar Class 2027"
+              className="h-auto w-full rounded-lg shadow-lg"
+            />
+          </Link>
+        </div>
+      </section>
 
       <section id="about" className="bg-brand-light py-16">
         <div className="container-site">

@@ -25,6 +25,7 @@ function navItemsFor(variant: NavVariant): NavItem[] {
   if (variant === "articles") {
     return [
       { href: "/", label: "Home" },
+      { href: "/syriac-grammar-class", label: "Syriac Class" },
       { href: "/articles", label: "Articles" },
       { href: "/editor", label: "Syriac Editor" },
     ];
@@ -34,6 +35,7 @@ function navItemsFor(variant: NavVariant): NavItem[] {
     return [
       { href: "/#about", label: "About" },
       { href: "/#activities", label: "Activities" },
+      { href: "/syriac-grammar-class", label: "Syriac Class" },
       { href: "/editor", label: "Syriac Editor" },
       { href: "/articles", label: "Articles" },
       { href: "/#books", label: "Books" },
@@ -46,6 +48,7 @@ function navItemsFor(variant: NavVariant): NavItem[] {
   return [
     { href: "#about", label: "About" },
     { href: "#activities", label: "Activities" },
+    { href: "/syriac-grammar-class", label: "Syriac Class" },
     { href: "/editor", label: "Syriac Editor" },
     { href: "/articles", label: "Articles" },
     { href: "#books", label: "Books" },
@@ -111,10 +114,10 @@ export function SiteHeader({ variant = "home" }: { variant?: NavVariant }) {
             alt="Hendo Academy Logo"
             className="h-[50px] w-auto"
           />
-          <span className="ml-2.5 text-xl font-semibold">Hendo Academy</span>
+          <span className="ml-2.5 whitespace-nowrap text-xl font-semibold">Hendo Academy</span>
         </Link>
 
-        <ul className="hidden list-none items-center gap-8 md:flex">
+        <ul className="hidden list-none items-center gap-5 whitespace-nowrap lg:flex xl:gap-8">
           {items.map((item) => (
             <li key={`${item.href}-${item.label}`}>
               <NavLink item={item} />
@@ -124,7 +127,7 @@ export function SiteHeader({ variant = "home" }: { variant?: NavVariant }) {
 
         <Sheet open={open} onOpenChange={setOpen}>
           <SheetTrigger
-            className="inline-flex size-10 items-center justify-center rounded-md text-white hover:bg-white/10 hover:text-brand-gold md:hidden"
+            className="inline-flex size-10 items-center justify-center rounded-md text-white hover:bg-white/10 hover:text-brand-gold lg:hidden"
             aria-label="Open menu"
           >
             <Menu className="size-6" />

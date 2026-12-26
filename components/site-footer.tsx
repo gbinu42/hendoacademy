@@ -24,6 +24,7 @@ function footerLinks(variant: NavVariant): FooterLink[] {
   if (variant === "articles") {
     return [
       { href: "/", label: "Home" },
+      { href: "/syriac-grammar-class", label: "Syriac Class" },
       { href: "/articles", label: "Articles" },
       { href: "/editor", label: "Syriac Editor" },
     ];
@@ -33,6 +34,7 @@ function footerLinks(variant: NavVariant): FooterLink[] {
   return [
     { href: `${prefix}#about`, label: "About" },
     { href: `${prefix}#activities`, label: "Activities" },
+    { href: "/syriac-grammar-class", label: "Syriac Class" },
     { href: `${prefix}#editor`, label: "Syriac Editor" },
     { href: "/articles", label: "Articles" },
     { href: `${prefix}#books`, label: "Books" },
